@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKDIAMOND-V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5faff;background:radial-gradient(ellipse at 50% 34%,#082d62,transparent 46%),#03070f;font:16px Arial,sans-serif;min-height:100vh}
+main{width:min(980px,92%);margin:auto;text-align:center;padding:30px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:12px monospace;letter-spacing:1.5px;color:#90b3d4;padding:16px 0;border-bottom:1px solid #223348}
+header b{color:#dbefff}svg{width:min(340px,72vw);margin:5vh auto 0;filter:drop-shadow(0 10px 24px #007bff75)}
+h1{font-size:clamp(24px,6vw,64px);letter-spacing:.045em;margin:10px 0 0;font-weight:900}span{color:#68ceff}
+p{color:#a7bfd9;line-height:1.55}nav{display:flex;gap:14px;margin:36px 0 18px}
+button{flex:1;background:linear-gradient(120deg,#101e32,#080f1c);color:inherit;border:1px solid #29415b;border-radius:14px;padding:22px;text-align:left;cursor:pointer;font:bold clamp(15px,2vw,21px) Arial}
+small{display:block;color:#86a9cc;font:13px monospace;margin-bottom:20px}button:hover,button[aria-pressed=true]{border-color:#59cfff;background:linear-gradient(115deg,#104684,#0a1e3c);box-shadow:0 0 24px #008aff26}
+button:focus-visible{outline:3px solid white;outline-offset:3px}button[aria-pressed=true] small{color:#9fefff}
+section{padding:10px 14px;min-height:115px}h2{font-size:20px;margin:6px}section p{margin:8px}footer{border:0;border-top:1px solid #223348;letter-spacing:0}
+@media(max-width:700px){main{padding:6px 0}nav{flex-direction:column;margin:18px 0 6px;gap:9px}button{padding:17px}small{display:inline;margin-right:15px}svg{width:205px;margin-top:22px}header{font-size:10px}p{font-size:14px}}
+</style>
+<main>
+<header><b>◆ &nbsp; BLACKDIAMOND</b><span>V2 / ΠΡΟΕΠΙΣΚΟΠΗΣΗ</span></header>
+<svg viewBox="0 0 320 210" role="img" aria-label="Μπλε διαμάντι">
+<defs><linearGradient id="ice" x2=".8" y2="1"><stop stop-color="#f2ffff"/><stop offset=".45" stop-color="#3bcfff"/><stop offset="1" stop-color="#0451c7"/></linearGradient></defs>
+<g stroke="#86dfff" stroke-width=".8" stroke-linejoin="round" fill="url(#ice)">
+<path d="M22 69 83 15H237L298 69 160 197Z"/>
+<path fill="#053795" d="M22 69 106 71 160 197Z"/><path fill="#061e59" d="M298 69 214 71 160 197Z"/>
+<path d="M22 69 83 15 106 71Z M106 71 160 15 214 71Z M214 71 237 15 298 69Z"/>
+<path fill="#147ee5" d="M83 15H160L106 71Z M214 71 237 15H160Z"/>
+<path fill="#0862d3" d="M106 71 160 197V115Z"/><path fill="#1398ff" d="M214 71 160 197V115Z"/>
+<path fill="#a2eeff" d="M22 69 106 71 63 58Z M214 71 298 69 254 52Z"/>
+<path fill="#fff" d="M83 0 86 12 103 15 86 18 83 33 80 18 65 15 80 12Z"/>
+</g></svg>
+<h1>BLACKDIAMOND<span> V2</span></h1>
+<p>Διάλεξε μία από τις τρεις κάρτες για να δεις την περιγραφή της.</p>
+<nav aria-label="Επιλογές"><button aria-pressed="true"><small>01 / BD</small>BLACKDIAMOND</button><button aria-pressed="false"><small>02 / GR</small>GamerReady</button><button aria-pressed="false"><small>03 / NX</small>nexHEN</button></nav>
+<section aria-live="polite"><h2>BLACKDIAMOND</h2><p>Η αρχική σελίδα του BLACKDIAMOND με το νέο μπλε διαμάντι.</p></section>
+<footer><b>BLACKDIAMOND-V2</b>Μόνο προβολή μενού</footer>
+</main>
+<script>
+const cards=document.querySelectorAll('button'), title=document.querySelector('h2'), info=document.querySelector('section p');
+const descriptions=[info.textContent,'Προεπισκόπηση της επιλογής GamerReady. Δεν περιλαμβάνονται αρχεία του πακέτου.','Προεπισκόπηση της επιλογής nexHEN για την έκδοση 14.04. Δεν εκτελείται κώδικας κονσόλας.'];
+cards.forEach((card,i)=>card.onclick=()=>{cards.forEach(b=>b.setAttribute('aria-pressed',String(b===card)));title.textContent=card.lastChild.textContent;info.textContent=descriptions[i]});
+</script></html>
