@@ -1,40 +1,151 @@
 <!doctype html>
-<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLACKDIAMOND-V2</title>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FW 14.04 - nexHEN</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f5faff;background:radial-gradient(ellipse at 50% 34%,#082d62,transparent 46%),#03070f;font:16px Arial,sans-serif;min-height:100vh}
-main{width:min(980px,92%);margin:auto;text-align:center;padding:30px 0}
-header,footer{display:flex;align-items:center;justify-content:space-between;font:12px monospace;letter-spacing:1.5px;color:#90b3d4;padding:16px 0;border-bottom:1px solid #223348}
-header b{color:#dbefff}svg{width:min(340px,72vw);margin:5vh auto 0;filter:drop-shadow(0 10px 24px #007bff75)}
-h1{font-size:clamp(24px,6vw,64px);letter-spacing:.045em;margin:10px 0 0;font-weight:900}span{color:#68ceff}
-p{color:#a7bfd9;line-height:1.55}nav{display:flex;gap:14px;margin:36px 0 18px}
-button{flex:1;background:linear-gradient(120deg,#101e32,#080f1c);color:inherit;border:1px solid #29415b;border-radius:14px;padding:22px;text-align:left;cursor:pointer;font:bold clamp(15px,2vw,21px) Arial}
-small{display:block;color:#86a9cc;font:13px monospace;margin-bottom:20px}button:hover,button[aria-pressed=true]{border-color:#59cfff;background:linear-gradient(115deg,#104684,#0a1e3c);box-shadow:0 0 24px #008aff26}
-button:focus-visible{outline:3px solid white;outline-offset:3px}button[aria-pressed=true] small{color:#9fefff}
-section{padding:10px 14px;min-height:115px}h2{font-size:20px;margin:6px}section p{margin:8px}footer{border:0;border-top:1px solid #223348;letter-spacing:0}
-@media(max-width:700px){main{padding:6px 0}nav{flex-direction:column;margin:18px 0 6px;gap:9px}button{padding:17px}small{display:inline;margin-right:15px}svg{width:205px;margin-top:22px}header{font-size:10px}p{font-size:14px}}
+  *{-webkit-box-sizing:border-box;box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
+    font:18px/1.55 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  #state,#out{display:none!important}
+  main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
+  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
+  #gobtn{margin-top:30px;width:70vw;max-width:420px;padding:28px 12px;
+    border:1px solid #3f7d69;border-radius:14px;background:#101a20;
+    color:#65e6b3;font-size:42px;font-weight:bold;letter-spacing:3px}
+  #gobtn:focus{outline:3px solid #65e6b3}
+  #gobtn[disabled]{color:#9aa6b2;border-color:#39454f}
+  #gobtn.done{color:#62e28e;border-color:#2f8151}
+  #gobtn.bad{color:#ff756d;border-color:#7a3834}
+  #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
+    border-radius:3px;overflow:hidden}
+  #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
+  #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
+  #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
+    font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
+  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
 </style>
+</head>
+<body>
+<div id="state"></div><div id="out"></div>
 <main>
-<header><b>◆ &nbsp; BLACKDIAMOND</b><span>V2 / ΠΡΟΕΠΙΣΚΟΠΗΣΗ</span></header>
-<svg viewBox="0 0 320 210" role="img" aria-label="Μπλε διαμάντι">
-<defs><linearGradient id="ice" x2=".8" y2="1"><stop stop-color="#f2ffff"/><stop offset=".45" stop-color="#3bcfff"/><stop offset="1" stop-color="#0451c7"/></linearGradient></defs>
-<g stroke="#86dfff" stroke-width=".8" stroke-linejoin="round" fill="url(#ice)">
-<path d="M22 69 83 15H237L298 69 160 197Z"/>
-<path fill="#053795" d="M22 69 106 71 160 197Z"/><path fill="#061e59" d="M298 69 214 71 160 197Z"/>
-<path d="M22 69 83 15 106 71Z M106 71 160 15 214 71Z M214 71 237 15 298 69Z"/>
-<path fill="#147ee5" d="M83 15H160L106 71Z M214 71 237 15H160Z"/>
-<path fill="#0862d3" d="M106 71 160 197V115Z"/><path fill="#1398ff" d="M214 71 160 197V115Z"/>
-<path fill="#a2eeff" d="M22 69 106 71 63 58Z M214 71 298 69 254 52Z"/>
-<path fill="#fff" d="M83 0 86 12 103 15 86 18 83 33 80 18 65 15 80 12Z"/>
-</g></svg>
-<h1>BLACKDIAMOND<span> V2</span></h1>
-<p>Διάλεξε μία από τις τρεις κάρτες για να δεις την περιγραφή της.</p>
-<nav aria-label="Επιλογές"><button aria-pressed="true"><small>01 / BD</small>BLACKDIAMOND</button><button aria-pressed="false"><small>02 / GR</small>GamerReady</button><button aria-pressed="false"><small>03 / NX</small>nexHEN</button></nav>
-<section aria-live="polite"><h2>BLACKDIAMOND</h2><p>Η αρχική σελίδα του BLACKDIAMOND με το νέο μπλε διαμάντι.</p></section>
-<footer><b>BLACKDIAMOND-V2</b>Μόνο προβολή μενού</footer>
+  <h1>FW 14.04 nexHEN</h1>
+  <button id="gobtn" disabled>WAIT</button>
+  <div id="rail"><div id="fill"></div></div>
+  <div id="gostat"></div>
 </main>
+
 <script>
-const cards=document.querySelectorAll('button'), title=document.querySelector('h2'), info=document.querySelector('section p');
-const descriptions=[info.textContent,'Προεπισκόπηση της επιλογής GamerReady. Δεν περιλαμβάνονται αρχεία του πακέτου.','Προεπισκόπηση της επιλογής nexHEN για την έκδοση 14.04. Δεν εκτελείται κώδικας κονσόλας.'];
-cards.forEach((card,i)=>card.onclick=()=>{cards.forEach(b=>b.setAttribute('aria-pressed',String(b===card)));title.textContent=card.lastChild.textContent;info.textContent=descriptions[i]});
-</script></html>
+/* ES5 ONLY on purpose: this runs before anything else on the console.
+   ---------------------------------------------------------------------
+   THE ADDRESS BAR.
+   The bootstrap reads its settings out of location.search, and it is never
+   edited here, so they have to be in the URL when the module loads:
+     chain_afunix.js  repl, verbose, h1, primattempts
+     core.js          slots          <- 5000000 is MEASURED; 500000 gives
+                                        source-covered=false and ADDROF-FAIL
+   They are therefore pushed in with history.replaceState -- no navigation,
+   no second page load -- and taken straight back out again the moment the
+   console's own REPL is up. Waiting for the REPL is not a guess: it only
+   comes up after the whole primitive is built, so every one of those reads
+   is long past by then. (`auto` is NOT read by anything in the chain; the
+   old 14.02 page invented it for its own redirect, which is why there is no
+   redirect here at all.) */
+(function(){
+  /* h1=1 does double duty: under H1_SAFE the bootstrap fetches neither
+     payload.bin nor the kpatch blob, so the ONLY fetcher of payload.bin
+     (the nexHEN image) is stages/02_hen_def.js, driven by the JB steps.
+     Dropping h1=1 would let the bootstrap's own stage 10 launch
+     payload.bin as well -- a double launch of nexHEN. Keep it. */
+  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+  var BARE = location.pathname;
+  function set(q){
+    try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
+  }
+  if(location.search.indexOf("slots=")<0) set(Q);
+  window.__cleanBar = function(){ set(""); };
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
+      f=document.getElementById("fill"),armed=false,pressed=false;
+
+  function get(u,cb){
+    var x=new XMLHttpRequest();
+    x.open("GET",u+(u.indexOf("?")<0?"?":"&")+"_="+(+new Date()),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+      cb(x.status,j);
+    };
+    try{x.send(null);}catch(e){cb(0,null);}
+  }
+
+  /* ARMING. Not pressable until the console's own REPL is long-polling
+     GET /cmd -- that is what executes the stages, so arming on anything
+     else would queue work nothing is listening for. */
+  var waited=0,arm=setInterval(function(){
+    waited+=1000;
+    get("/jbstat",function(st,j){
+      if(j&&j.page_alive&&!armed&&!pressed){
+        armed=true;clearInterval(arm);
+        if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
+        b.disabled=false;b.textContent="JB";s.textContent="";
+        try{b.focus();}catch(e){}
+      }
+    });
+    if(waited>240000&&!armed){
+      clearInterval(arm);b.className="bad";s.className="bad";
+      s.textContent="primitive did not come up - cold boot and reload";
+    }
+  },1000);
+
+  b.onclick=function(){
+    if(b.disabled||pressed)return;
+    pressed=true;b.disabled=true;b.textContent="RUN";
+    s.className="";s.textContent="";
+    get("/jb",function(st,j){
+      if(!j||!j.ok){
+        b.className="bad";s.className="bad";
+        s.textContent=(j&&j.why)||("http "+st);
+        return;
+      }
+      var poll=setInterval(function(){
+        get("/jbstat",function(st2,k){
+          if(!k)return;
+          var tot=k.total||7;
+          f.style.width=Math.round((k.step||0)/tot*100)+"%";
+          if(k.state==="running"){
+            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            s.textContent=k.phase||"";
+          }else if(k.state==="done"){
+            clearInterval(poll);
+            f.className="done";f.style.width="100%";
+            b.className="done";b.textContent="DONE";
+            s.className="ok";s.textContent="";
+          }else if(k.state==="failed"){
+            clearInterval(poll);
+            f.className="bad";b.className="bad";b.textContent="STOP";
+            s.className="bad";s.textContent=k.err||"stopped";
+          }
+        });
+      },1000);
+    });
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var m=document.createElement("script");m.type="module";
+  m.src="./chain_afunix.js?v=fw1404-jb2";document.body.appendChild(m);
+})();
+</script>
+</body>
+</html>
